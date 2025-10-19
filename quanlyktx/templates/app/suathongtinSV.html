@@ -1,0 +1,391 @@
+{% load static %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh sửa Thông tin Sinh Viên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color:rgb(15, 136, 87);
+            --secondary-color:rgb(69, 167, 108);
+            --success-color:rgb(70, 216, 165);
+            --danger-color:rgb(214, 25, 50);
+            --warning-color:rgb(248, 91, 98);
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-weight: 500;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--success-color), var(--warning-color));
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+            background-color: white;
+        }
+
+        .form-control[readonly] {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .student-image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .student-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .student-image:hover {
+            transform: scale(1.05);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-button {
+            border: 2px dashed #dee2e6;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+            width: 100%;
+        }
+
+        .file-input-button:hover {
+            border-color: var(--primary-color);
+            background-color: #e9ecef;
+        }
+
+        .file-input-button i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .file-input-button span {
+            display: block;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-reset {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #e07f0c;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Custom select styling */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--dark-color);
+        }
+
+        select.form-control {
+            appearance: none;
+            padding-right: 40px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-user-edit"></i> Chỉnh sửa thông tin sinh viên</h1>
+    </div>
+    
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="MaSV"><i class="fas fa-id-card"></i> Mã sinh viên</label>
+                <input type="text" class="form-control" name="MaSV" id="MaSV" value="{{ sinhvien.MaSV }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="tensv"><i class="fas fa-user"></i> Tên sinh viên</label>
+                <input type="text" class="form-control" name="tensv" id="tensv" value="{{ sinhvien.TenSV }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="lsh"><i class="fas fa-users"></i> Lớp sinh hoạt</label>
+                <input type="text" class="form-control" name="lsh" id="lsh" value="{{ sinhvien.LopSH }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="khoa"><i class="fas fa-university"></i> Khoa</label>
+                <input type="text" class="form-control" name="khoa" id="khoa" value="{{ sinhvien.Khoa }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="sdt"><i class="fas fa-phone"></i> Số điện thoại</label>
+                <input type="text" class="form-control" name="sdt" id="sdt" value="{{ sinhvien.SDT }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="gioitinh"><i class="fas fa-venus-mars"></i> Giới tính</label>
+                <div class="select-wrapper">
+                    <select class="form-control" name="gioitinh" id="gioitinh">
+                        <option value="Nam" {% if sinhvien.Gioitinh == "Nam" %}selected{% endif %}>Nam</option>
+                        <option value="Nữ" {% if sinhvien.Gioitinh == "Nữ" %}selected{% endif %}>Nữ</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-camera"></i> Ảnh sinh viên</label>
+                <div class="file-input-wrapper">
+                    <div class="file-input-button">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Nhấn để chọn ảnh hoặc kéo thả vào đây</span>
+                        <input type="file" name="anhsv" id="anhsv" accept="image/*">
+                    </div>
+                </div>
+            </div>
+            
+            {% if sinhvien.AnhSV %}
+            <div class="student-image-container">
+                <img src="data:image/jpeg;base64,{{ sinhvien.AnhSV|b64encode }}" class="student-image" alt="Ảnh sinh viên">
+            </div>
+            {% endif %}
+            
+            <input type="hidden" name="sophong" value="{{ sinhvien.Sophong.sophong }}">
+            
+            <div class="form-actions">
+                <a href="javascript:history.back()" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+                <button type="reset" class="btn btn-reset">
+                    <i class="fas fa-redo"></i> Đặt lại
+                </button>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-save"></i> Cập nhật
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Hiển thị tên file khi chọn ảnh
+    document.getElementById('anhsv').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'Chưa chọn file';
+        document.querySelector('.file-input-button span').textContent = fileName;
+        
+        // Hiển thị preview ảnh nếu có
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgPreview = document.querySelector('.student-image');
+                if (imgPreview) {
+                    imgPreview.src = event.target.result;
+                } else {
+                    const container = document.querySelector('.student-image-container');
+                    if (container) {
+                        container.innerHTML = `<img src="${event.target.result}" class="student-image" alt="Preview">`;
+                    }
+                }
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+</script>
+</body>
+</html>

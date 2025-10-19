@@ -1,0 +1,163 @@
+{% csrf_token %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đổi mật khẩu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom animations */
+    @keyframes slide-in {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Form styling */
+    #passwordForm {
+      animation: slide-in 0.4s ease-out;
+    }
+
+    /* Input field focus effects */
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Error message animation */
+    #errorMessage {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Back link hover effect */
+    .back-link {
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #4f46e5;
+    }
+
+    .back-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #4f46e5;
+      transition: width 0.3s;
+    }
+
+    .back-link:hover::after {
+      width: 100%;
+    }
+
+    /* Submit button gradient effect */
+    .submit-btn {
+      background-image: linear-gradient(to right, #6366f1 0%, #8b5cf6 50%, #6366f1 100%);
+      background-size: 200% auto;
+      transition: 0.5s;
+    }
+
+    .submit-btn:hover {
+      background-position: right center;
+    }
+
+        /* Background image với overlay và blur */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://th.bing.com/th/id/OIP.HW7ZX-afcket7hl-CMV5rQHaEK?rs=1&pid=ImgDetMain');
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.7);
+      z-index: -1;
+    }
+
+    /* Đảm bảo form nổi bật */
+    #passwordForm {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center min-h-screen">
+  <div class="relative w-full max-w-md">
+    <a href="{% url 'thongtincanhan' masv %}" 
+       class="absolute -top-10 left-0 flex items-center text-gray-500 hover:text-indigo-600 group transition-colors">
+      <svg class="w-5 h-5 mr-1 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+      </svg>
+      <span class="font-medium">Quay lại</span>
+    </a>
+  <form id="passwordForm" class="bg-white p-8 rounded-3xl shadow-xl w-full max-w-md space-y-5 transition-all duration-300 hover:shadow-2xl" method="POST" action="{% url 'doimatkhau' masv %}">
+
+    {% csrf_token %}
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Đổi Mật Khẩu</h2>
+
+    <div>
+      <label for="oldPassword" class="block text-sm font-semibold text-gray-600 mb-2">Mật khẩu cũ</label>
+      <input type="password" id="oldPassword" name="oldPassword" required
+             class="mt-1 w-full px-4 py-3 border-2 border-gray-200 rounded-xl shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all hover:border-gray-300 placeholder:text-gray-400"
+             placeholder="••••••••" />
+    </div>
+
+    <div>
+      <label for="newPassword" class="block text-sm font-semibold text-gray-600 mb-2">Mật khẩu mới</label>
+      <input type="password" id="newPassword" name="newPassword" required
+             class="mt-1 w-full px-4 py-3 border-2 border-gray-200 rounded-xl shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all hover:border-gray-300 placeholder:text-gray-400"
+             placeholder="••••••••" />
+    </div>
+
+    <div>
+      <label for="confirmPassword" class="block text-sm font-semibold text-gray-600 mb-2">Xác nhận mật khẩu</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" required
+             class="mt-1 w-full px-4 py-3 border-2 border-gray-200 rounded-xl shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all hover:border-gray-300 placeholder:text-gray-400"
+             placeholder="••••••••" />
+      <p id="errorMessage" class="text-red-600 text-sm mt-2 flex items-center gap-1 hidden">
+        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        Mật khẩu xác nhận không khớp!
+      </p>
+    </div>
+
+    <button type="submit"
+            class="submit-btn ml-auto w-fit px-8 py-2.5 text-sm rounded-lg font-medium text-white transform transition-all 
+                hover:-translate-y-0.5 active:scale-95 shadow-sm hover:shadow-md flex items-center gap-2">
+    Cập nhật
+    </button>
+  </form>
+</div>
+
+  <script>
+    const form = document.getElementById('passwordForm');
+    const newPassword = document.getElementById('newPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const errorMessage = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', function (e) {
+      if (newPassword.value !== confirmPassword.value) {
+        e.preventDefault();
+        errorMessage.classList.remove('hidden');
+        confirmPassword.classList.add('border-red-500');
+      } else {
+        errorMessage.classList.add('hidden');
+        confirmPassword.classList.remove('border-red-500');
+      }
+    });
+  </script>
+
+</body>
+</html>

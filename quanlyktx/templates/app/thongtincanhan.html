@@ -1,0 +1,301 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chi tiết sinh viên - KTX Đại học Bách Khoa Đà Nẵng</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: rgb(12, 138, 94);
+      --primary-light: rgba(12, 138, 94, 0.1);
+      --accent: #ffc107;
+      --white: #ffffff;
+      --text: #2c3e50;
+      --light-gray: #f5f5f5;
+      --border-radius: 12px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--light-gray);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: var(--white);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .profile-img-container {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid var(--primary-light);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      flex-grow: 1;
+    }
+
+    .profile-name {
+      margin: 0;
+      color: var(--primary);
+      font-size: 28px;
+    }
+
+    .profile-id {
+      color: #666;
+      font-size: 16px;
+      margin: 5px 0 15px 0;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 20px;
+      color: #aaa;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #e74c3c;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: var(--primary);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    .info-row {
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+    }
+
+    th {
+      width: 35%;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 8px 0 0 8px;
+      font-weight: 600;
+    }
+
+    td {
+      border-left: 1px solid #e0e0e0;
+      font-weight: 500;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 12px 24px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 160px;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: #0a8a5c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn-action.secondary {
+      background: #6c757d;
+    }
+
+    .btn-action.secondary:hover {
+      background: #5a6268;
+    }
+
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .profile-img-container {
+        width: 120px;
+        height: 120px;
+      }
+
+      .profile-info {
+        text-align: center;
+      }
+
+      th, td {
+        display: block;
+        width: 100%;
+        border-left: none;
+        padding: 12px;
+      }
+
+      .info-row {
+        margin-bottom: 10px;
+      }
+
+      th {
+        border-radius: 8px 8px 0 0;
+      }
+
+      td {
+        border-radius: 0 0 8px 8px;
+      }
+
+      .btn-container {
+        flex-direction: column;
+      }
+
+      .btn-action {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-img-container">
+        <img src="data:image/jpeg;base64,{{ sinhvien.AnhSV|b64encode }}" alt="Ảnh sinh viên" class="profile-img">
+      </div>
+      <div class="profile-info">
+        <h1 class="profile-name">{{ sinhvien.TenSV }}</h1>
+        <div class="profile-id">Mã sinh viên: {{ sinhvien.MaSV }}</div>
+        <div class="profile-meta">
+          <span><i class="fas fa-users"></i> {{ sinhvien.LopSH }}</span> • 
+          <span><i class="fas fa-building"></i> {{ sinhvien.Khoa }}</span> • 
+          <span><i class="fas fa-door-open"></i> Phòng {{ sinhvien.Sophong_id }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="close-btn" onclick="window.location.href='/home_sv'">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h2><i class="fas fa-info-circle"></i> Thông tin chi tiết</h2>
+
+      <table class="info-table">
+        <tr class="info-row">
+          <th><i class="fas fa-id-card"></i> Mã SV</th>
+          <td>{{ sinhvien.MaSV }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-user"></i> Tên SV</th>
+          <td>{{ sinhvien.TenSV }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-users"></i> Lớp SH</th>
+          <td>{{ sinhvien.LopSH }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-building"></i> Khoa</th>
+          <td>{{ sinhvien.Khoa }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-phone"></i> SĐT</th>
+          <td>{{ sinhvien.SDT }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-calendar-alt"></i> Ngày vào</th>
+          <td>{{ sinhvien.ngay_vao }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-door-open"></i> Số phòng</th>
+          <td>{{ sinhvien.Sophong_id }}</td>
+        </tr>
+        <tr class="info-row">
+          <th><i class="fas fa-venus-mars"></i> Giới tính</th>
+          <td>{{ sinhvien.Gioitinh }}</td>
+        </tr>
+      </table>
+
+      <div class="btn-container">
+        <button class="btn-action secondary" onclick="window.location.href='/home_sv'">
+          <i class="fas fa-home"></i> Trang chủ
+        </button>
+        <button class="btn-action" onclick="window.location.href='/suathongtinSV?MaSV={{ sinhvien.MaSV }}'">
+          <i class="fas fa-edit"></i> Chỉnh sửa
+        </button>
+        <button class="btn-action" onclick="window.location.href='/doimatkhau/{{ sinhvien.MaSV }}/'">
+
+
+          <i class="fas fa-key"></i> Đổi mật khẩu
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - Quản lý KTX</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: white;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      font-size: 26px;
+      color: #f1c40f;
+    }
+
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+
+    .slideshow-wrapper {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      height: calc(100vh - 70px); /* Trừ chiều cao navbar */
+    }
+
+    .slide {
+      width: 20%;
+      min-width: 200px;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+    }
+
+    .slide.left {
+      border-right: 2px solid #ddd;
+    }
+
+    .slide.right {
+      border-left: 2px solid #ddd;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: white;
+    }
+
+    .dashboard {
+      background: white;
+      color: #2c3e50;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .option {
+      background: rgb(19, 122, 101);
+      border-radius: 10px;
+      padding: 20px;
+      text-decoration: none;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 160px;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: rgb(58, 154, 79);
+      transform: translateY(-5px);
+    }
+
+    .option img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    .option span {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: rgb(19, 22, 26);
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>📋 Quản lý Ký túc xá - Admin</h1>
+    <a href="/dangxuat" class="logout-btn">🚪 Đăng xuất</a>
+  </div>
+
+  <div class="slideshow-wrapper">
+    <div class="slide left" id="left-slide"></div>
+
+    <div class="container">
+      <div class="title">📌 Chọn một chức năng</div>
+      <div class="dashboard">
+        <a href="/danhsachphong" class="option">
+          <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="Quản lý phòng">
+          <span>Quản lý phòng</span>
+        </a>
+        <a href="/danhsachsv" class="option">
+          <img src="https://cdn-icons-png.flaticon.com/512/3048/3048122.png" alt="Quản lý sinh viên">
+          <span>Quản lý sinh viên</span>
+        </a>
+        <a href="/xembaocao" class="option">
+          <img src="https://cdn-icons-png.flaticon.com/512/1688/1688988.png" alt="Xem báo cáo">
+          <span>Xem báo cáo sự cố</span>
+        </a>
+        <a href="/guithongbao" class="option">
+          <img src="https://cdn-icons-png.flaticon.com/512/565/565340.png" alt="Thông báo">
+          <span>Gửi thông báo</span>
+        </a>
+        <a href="/nhapdiennuoc" class="option">
+          <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="Nhập chỉ số điện nước">
+          <span>Nhập chỉ số điện nước</span>
+      </a>
+      <a href="/danhsachdangky" class="option">
+        <img src="https://cdn-icons-png.flaticon.com/512/1688/1688988.png" alt="Xem danh sách đăng ký">
+        <span>Xem danh sách đăng ký</span>
+    </a>
+   <a href="/danh_sach_thanh_toan" class="option">
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" alt="Duyệt hóa đơn thanh toán">
+    <span>Duyệt hóa đơn thanh toán</span>
+</a>
+
+      </div>
+    </div>
+
+    <div class="slide right" id="right-slide"></div>
+  </div>
+
+  <script>
+    const leftImages = [
+  'https://toquoc.mediacdn.vn/280518851207290880/2023/12/3/202312011144img1813-1701571795479103545458.jpg',
+  'https://huongnghiepcdm.edu.vn/wp-content/uploads/2024/06/dai-hoc-bach-khoa-dai-hoc-da-nang-1.webp',
+  'https://storage.timviec365.vn/timviec365/pictures/images/DHBK-Danang.jpg'
+];
+
+const rightImages = [
+  'https://toquoc.mediacdn.vn/280518851207290880/2023/12/3/202312011144img1813-1701571795479103545458.jpg',
+  'https://huongnghiepcdm.edu.vn/wp-content/uploads/2024/06/dai-hoc-bach-khoa-dai-hoc-da-nang-1.webp',
+ 
+  'https://storage.timviec365.vn/timviec365/pictures/images/DHBK-Danang.jpg'
+];
+
+    let index = 0;
+    const leftSlide = document.getElementById('left-slide');
+    const rightSlide = document.getElementById('right-slide');
+
+    function updateSlides() {
+      leftSlide.style.backgroundImage = `url('${leftImages[index]}')`;
+      rightSlide.style.backgroundImage = `url('${rightImages[index]}')`;
+      index = (index + 1) % leftImages.length;
+    }
+
+    updateSlides();
+    setInterval(updateSlides, 5000); // đổi ảnh mỗi 5 giây
+  </script>
+</body>
+</html>

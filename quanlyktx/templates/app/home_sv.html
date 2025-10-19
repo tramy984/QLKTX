@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ sinh viên</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg,rgb(14, 80, 54),rgb(17, 9, 14));
+            padding: 15px 30px;
+            color: white;
+        }
+
+        .left-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            padding: 10px 16px;
+            background-color:rgb(209, 101, 51);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover {
+            background-color: #218838;
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .function-card {
+            background: white;
+            width: 250px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .function-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .function-card img {
+            width: 100px;
+            margin-bottom: 15px;
+        }
+
+        .function-card h3 {
+            margin: 0;
+            font-size: 20px;
+            color:rgb(16, 17, 18);
+        }
+
+        .function-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            background-color:rgb(44, 100, 59);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .function-card a:hover {
+            background-color:rgb(177, 97, 12);
+        }
+
+        /* Slider style */
+        .slider-container {
+            width: 90%;
+            max-width: 900px;
+            height: 350px; /* Tăng từ 250px lên 350px */
+            overflow: hidden;
+            margin: 30px auto 60px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .slide-item {
+            width: 50%;
+            flex-shrink: 0;
+            height: 350px; /* Tăng theo container */
+            object-fit: cover;
+        }
+        
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+       
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="left-group">
+        <h1>🏨 Trang chủ sinh viên </h1>
+    </div>
+    <div class="nav-buttons">
+        <div class="user-info">
+            <a href="/thongbao" class="btn-nav" style="background-color: rgb(34, 141, 96); position: relative;">
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span style="position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:12px; padding:2px 6px; border-radius:50%;">
+                        {{ unread_notifications }}
+                    </span>
+                {% endif %}
+            </a>
+        </div>
+        <a href="/dangxuat" class="btn-nav btn-logout">🚪 Đăng xuất</a>
+        <div class="user-info">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Tài khoản">
+            <a href="/thongtincanhan/{{ username }}/" class="btn-nav">Xin chào, {{ username }}</a>
+        </div>
+        
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="function-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="Phòng">
+        <h3>Danh sách phòng</h3>
+        <a href="/danhsachphong">Xem ngay</a>
+    </div>
+
+    <div class="function-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Báo cáo">
+        <h3>Báo cáo sự cố</h3>
+        <a href="/baocao">Gửi báo cáo</a>
+    </div>
+
+    <div class="function-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Lịch sử">
+        <h3>Lịch sử báo cáo</h3>
+        <a href="/xembaocao">Xem lịch sử</a>
+    </div>
+
+    <div class="function-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2331/2331966.png" alt="Thanh toán">
+        <h3>Thanh toán</h3>
+        <a href="/thanhtoantien" class="btn-nav"> Thanh toán</a>
+    </div>
+    
+</div>
+
+<!-- Slider ảnh bên dưới -->
+<div class="slider-container">
+    <div class="slider-track" id="sliderTrack">
+        <img src="https://toquoc.mediacdn.vn/280518851207290880/2023/12/3/202312011144img1813-1701571795479103545458.jpg" class="slide-item" alt="Ảnh 1">
+        <img src="https://huongnghiepcdm.edu.vn/wp-content/uploads/2024/06/dai-hoc-bach-khoa-dai-hoc-da-nang-1.webp" class="slide-item" alt="Ảnh 2">
+        <img src="https://cdnphoto.dantri.com.vn/QJxJkDgbixt615l312zBY-CGkqA=/thumb_w/1020/2023/02/11/z41014907511723d5ae68be48cde7321dba2966b2b0287-1676109248803.jpg?watermark=true" class="slide-item" alt="Ảnh 3">
+        <img src="https://storage.timviec365.vn/timviec365/pictures/images/DHBK-Danang.jpg" class="slide-item" alt="Ảnh 4">
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const track = document.getElementById('sliderTrack');
+    const slides = document.querySelectorAll('.slide-item');
+    const totalSlides = Math.ceil(slides.length / 2); // Vì hiển thị 2 ảnh/lần
+
+    setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }, 5000);
+</script>
+
+</body>
+</html>

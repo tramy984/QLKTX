@@ -1,0 +1,578 @@
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<div class="payment-container">
+    <a href="{% url 'danhsachphong' %}" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Quay lại
+    </a>
+    <div class="payment-header">
+        <h1><i class="fas fa-file-invoice-dollar"></i> THÔNG TIN THANH TOÁN</h1>
+        <div class="divider"></div>
+    </div>
+<div class="payment-page">    
+    <div class="payment-layout">
+        <!-- Cột bên trái - Thông tin sinh viên và phòng -->
+        <div class="left-column">
+            <!-- Thông tin sinh viên -->
+            <div class="info-card student-info">
+                <div class="card-header">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2>Thông tin sinh viên</h2>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-id-card"></i> Mã SV:</span>
+                        <span class="info-value">{{ sinhvien.MaSV }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-signature"></i> Họ tên:</span>
+                        <span class="info-value">{{ sinhvien.TenSV }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-venus-mars"></i> Giới tính:</span>
+                        <span class="info-value">{{ sinhvien.Gioitinh }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-phone"></i> SĐT:</span>
+                        <span class="info-value">{{ sinhvien.SDT }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin phòng -->
+            <div class="info-card room-info">
+                <div class="card-header">
+                    <i class="fas fa-door-open"></i>
+                    <h2>Thông tin phòng</h2>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-home"></i> Số phòng:</span>
+                        <span class="info-value">{{ sinhvien.Sophong.sophong }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-building"></i> Loại phòng:</span>
+                        <span class="info-value">{{ sinhvien.Sophong.IDloaiphong.TenLP }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i class="fas fa-bed"></i> Số lượng sinh viên:</span>
+                        <span class="info-value">{{ sogiuong_da_dung }}/{{ sinhvien.Sophong.sogiuong }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột bên phải - Thông tin thanh toán -->
+        <div class="right-column">
+            <div class="info-card payment-info">
+                <div class="card-header">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h2>Thông tin thanh toán</h2>
+                </div>
+                <div class="proof-container">
+                    {% if chi_so.anh_dien.url %}
+                        <div>
+                            <p><strong>Thông tin số điện:</strong></p>
+                            <img src="{{ chi_so.anh_dien.url }}" alt="Ảnh điện" style="max-width: 300px;">
+                        </div>
+                    {% endif %}
+                    
+                    {% if chi_so.anh_nuoc.url %}
+                        <div>
+                            <p><strong>Thông tin số nước:</strong></p>
+                            <img src="{{ chi_so.anh_nuoc.url }}" alt="Ảnh nước" style="max-width: 300px;">
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="payment-row highlight">
+                        <span class="payment-label">Tiền phòng:</span>
+                        <span class="payment-value">{{ tien_phong }} VNĐ</span>
+                    </div>
+                    <div class="payment-row">
+                        <span class="payment-label">Tiền điện (đơn giá: 3.500 VNĐ): {{chi_so.so_dien_thang_truoc}} -> {{chi_so.so_dien}}</span>
+                        <span class="payment-value">{{ tien_dien }} VNĐ</span>
+                    </div>
+                    <div class="payment-row">
+                        <span class="payment-label">Tiền nước (đơn giá: 10.000 VNĐ): {{chi_so.so_nuoc_thang_truoc}} -> {{chi_so.so_nuoc}}</span>
+                        <span class="payment-value">{{ tien_nuoc }} VNĐ</span>
+                    </div>
+                    
+                
+                    <div class="divider"></div>
+                    <div class="payment-row total">
+                        <span class="payment-label">Tổng cộng:</span>
+                        {% if trang_thai_thanh_toan == 'Đã thanh toán' %}
+                            <span class="payment-status paid" title="Đã thanh toán">
+                                <i class="fas fa-check-circle"></i>
+                                <span style="color: #28a745; font-weight: bold;">Đã thanh toán</span>
+                            </span>
+                        {% elif trang_thai_thanh_toan == 'Chưa thanh toán' %}
+                            <span class="payment-status unpaid" title="Chưa thanh toán">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span style="color: #dc3545; font-weight: bold;">Chưa thanh toán</span>
+                            </span>
+                        {% else %}
+                            <span class="payment-status unknown" title="Chờ duyệt">
+                                <i class="fas fa-question-circle" style="color: #ffc107;"></i>
+                                <span style="color: #ffc107; font-weight: bold;">Chờ duyệt</span>
+                            </span>
+                        {% endif %}
+                        <span class="payment-value">{{ tong_tien }} VNĐ</span>
+                        
+                    </div>
+                </div>
+            </div>
+            {% if trang_thai_thanh_toan == 'Chưa thanh toán' %}
+                <div class="payment-button-container">
+                    <button class="btn-payment" onclick="openPaymentModal()">
+                        <i class="fas fa-credit-card"></i> Thanh toán online
+                    </button>
+                </div>
+            {% endif %}
+            
+            
+        </div>
+    </div>
+
+    <!-- Modal/Popup thanh toán (ẩn ban đầu) -->
+    <div id="paymentModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h3>Thanh toán chuyển khoản</h3>
+            
+            <!-- Hiển thị thông tin thanh toán -->
+            <p>Tổng tiền: <strong class="payment-value">{{ tong_tien }} VND</strong></p>
+            
+            <!-- Mã QR (thay YOUR_QR_CODE_URL bằng URL thực tế) -->
+            <div class="qr-code">
+                <img src="{% static '/image/qr_code.jpg' %}" alt="Mã QR thanh toán" style="width: 130px; height: 130px;">
+                <p>Quét mã QR để thanh toán</p>
+            </div>
+            
+            <!-- Form upload ảnh minh chứng -->
+            <form id="paymentProofForm" method="post" enctype="multipart/form-data" action="{% url 'xac_nhan_thanh_toan' %}">
+                {% csrf_token %}
+                <p>Debug: Payment ID = {{ payment_id }}</p>
+                <input type="hidden" name="payment_id" value="{{ payment_id }}">
+                
+                <div class="form-group">
+                    <label for="proofImage">Ảnh minh chứng chuyển khoản:</label>
+                    <input type="file" name="anh_thanh_toan" accept="image/*" onchange="previewImage(this, 'preview')" required>
+                    <img id="preview" class="image-preview" style="display: none; margin-top: 10px;
+                                                                                    max-width: 100%;
+                                                                                    height: auto;
+                                                                                    border: 1px solid var(--border-color);
+                                                                                    border-radius: 8px;
+                                                                                    padding: 4px;
+                                                                                    display: block;">
+                </div>
+                
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Gửi xác nhận
+                    </button>
+                
+                
+                <!-- Hiển thị thông báo -->
+                <div id="statusMessage" class="alert" style="display:none;"></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.payment-value').forEach(el => {
+            let amount = parseFloat(el.textContent.split(' ')[0]);
+            if (!isNaN(amount)) {
+                el.textContent = amount.toLocaleString('vi-VN') + ' VNĐ';
+            }
+        });
+    });
+
+    function openPaymentModal() {
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+    
+    function closePaymentModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+    
+    // Đóng modal khi click bên ngoài
+    window.onclick = function(event) {
+        const modal = document.getElementById('paymentModal');
+        if (event.target == modal) {
+            closePaymentModal();
+        }
+    }
+    function previewImage(input, previewId) {
+        const file = input.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById(previewId);
+                img.src = e.target.result;
+                img.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+
+</script>
+
+<style>
+
+        /* Container cho nút thanh toán */
+    .payment-button-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    /* Nút thanh toán */
+    .btn-payment {
+        padding: 15px 30px;
+        font-size: 16px;
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+    }
+    
+    .btn-payment:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(46, 204, 113, 0.4);
+    }
+
+        /* Reset và base styles */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    /* Wrapper mới cho toàn trang */
+    .payment-page {
+        width: 100%;
+        padding: 20px;
+        background-color: #f5f7fa;
+    }
+    
+    /* Điều chỉnh container chính */
+    .payment-container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+        .payment-layout {
+        display: flex;
+        gap: 30px;
+    }
+    
+    .left-column {
+        flex: 3; /* 30% */
+        min-width: 0;
+    }
+    
+    .right-column {
+        flex: 7; /* 70% */
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    .proof-container {
+        display: flex;           /* Sử dụng Flexbox */
+        gap: 20px;              /* Khoảng cách giữa hai ảnh */
+        margin: 15px 0;         /* Căn lề trên/dưới */
+        justify-content: space-evenly; /* Cân đối khoảng trống */
+        flex-wrap: wrap;        /* Xuống dòng nếu không đủ chỗ */
+    }
+    
+    .proof-item {
+        flex: 1;                /* Chia đều không gian */
+        min-width: 250px;       /* Độ rộng tối thiểu */
+        text-align: center;     /* Căn giữa nội dung */
+    }
+    
+    .proof-item img {
+        max-width: 100%;        /* Ảnh co giãn theo container */
+        height: auto;           /* Giữ tỉ lệ */
+        border-radius: 8px;     /* Bo góc */
+        border: 1px solid #ddd; /* Viền mỏng */
+        padding: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .btn-back {
+        display: inline-block;
+        padding: 10px 15px;
+        background-color: #6c757d;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+    
+    .btn-back:hover {
+        background-color: #5a6268;
+    }
+    
+    .btn-back i {
+        margin-right: 5px;
+    }
+
+    /* Modal styles */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.qr-code {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.qr-code img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+}
+
+.btn-submit {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-submit:hover {
+    background-color: #45a049;
+}
+
+    .payment-status {
+        margin-left: 10px;
+        font-size: 18px;
+        font-family: 'Arial', sans-serif;
+    }
+    
+    .payment-status paid {
+        color: #28a745; /* Màu xanh khi đã thanh toán */
+    }
+    
+    .payment-status unpaid {
+        color: #dc3545; /* Màu đỏ khi chưa thanh toán */
+    }
+    
+    .payment-status i {
+        vertical-align: middle;
+    }
+
+
+    .payment-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .payment-header h1 {
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .divider {
+        height: 2px;
+        background: linear-gradient(to right, transparent, #3498db, transparent);
+        margin: 15px 0;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .card-header h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .card-header i {
+        font-size: 20px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .info-row {
+        display: flex;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .info-label {
+        width: 200px;
+        font-weight: 600;
+        color: #7f8c8d;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .info-value {
+        flex: 1;
+        color: #2c3e50;
+    }
+
+    .payment-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+    }
+
+    .payment-row.highlight {
+        background-color: #f8f9fa;
+        padding: 12px 15px;
+        border-radius: 6px;
+    }
+
+    .payment-row.total {
+        font-size: 18px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-top: 10px;
+    }
+
+    .payment-label {
+        font-weight: 600;
+    }
+
+    .payment-value {
+        font-weight: 600;
+        color: #e74c3c;
+    }
+
+    .payment-actions {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .btn-payment, .btn-print {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+    }
+
+    .btn-payment {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        color: white;
+    }
+
+    .btn-print {
+        background: #f1f1f1;
+        color: #333;
+    }
+
+    .btn-payment:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-print:hover {
+        background: #e0e0e0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .info-row {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .payment-actions {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .btn-payment, .btn-print {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>

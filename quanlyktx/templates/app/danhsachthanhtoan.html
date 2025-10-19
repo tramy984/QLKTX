@@ -1,0 +1,171 @@
+<style>
+    .container {
+        width: 90%;
+        margin: 30px auto;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .home-btn {
+        display: inline-block;
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .home-btn:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 15px 20px;
+        text-align: center;
+        border: none;
+    }
+
+    th {
+        background-color: #16a085;
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    tr:nth-child(odd) {
+        background-color: white;
+    }
+
+    tr:hover {
+        background-color: #e8f4f8;
+    }
+
+    select {
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+        outline: none;
+        transition: border 0.3s;
+    }
+
+    select:focus {
+        border-color: #16a085;
+    }
+
+    button {
+        background-color: #16a085;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #1abc9c;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    form {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .status-pending {
+        color: #e67e22;
+        font-weight: 500;
+    }
+
+    .status-paid {
+        color: #27ae60;
+        font-weight: 500;
+    }
+
+    .status-cancelled {
+        color: #e74c3c;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container">
+    <div class="header-section">
+        <h2>Danh sách thanh toán</h2>
+        <a href="{% url 'home_admin' %}" class="home-btn">
+            <i class="fas fa-home"></i> Trang chủ
+        </a>
+    </div>
+    
+    <table>
+        <tr>
+            <th>Phòng</th>
+            <th>Tháng</th>
+            <th>Trạng thái</th>
+            <th>Hình thức</th>
+            <th>Hành động</th>
+        </tr>
+        {% for tt in ds_thanh_toan %}
+        <tr>
+            <td>{{ tt.phong.sophong }}</td>
+            <td>{{ tt.thang|date:"m/Y" }}</td>
+            <td class="status-{{ tt.trang_thai }}">{{ tt.get_trang_thai_display }}</td>
+            <td>{{ tt.get_hinh_thuc_thanh_toan_display }}</td>
+            <td>
+                <form method="POST" action="{% url 'cap_nhat_trang_thai' tt.id %}">
+                    {% csrf_token %}
+                    <select name="trang_thai">
+                        {% for value, label in tt.TrangThaiThanhToan.choices %}
+                            <option value="{{ value }}" {% if tt.trang_thai == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Cập nhật</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- Thêm Font Awesome cho biểu tượng home -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
